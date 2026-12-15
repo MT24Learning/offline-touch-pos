@@ -38,7 +38,7 @@ Touch POS was written to replace a heavier till that froze when it was left open
 
 Requirements: Windows 10 or 11, Google Chrome or Microsoft Edge, an ESC/POS receipt printer installed as a Windows printer, and a touchscreen of 1024 × 768 or larger (the screen scales to fit).
 
-1. Download `Touch-POS-<version>-windows.zip` from [Releases](https://github.com/MT24Learning/offline-touch-pos/releases) and copy its `Touch POS` folder to a USB stick.
+1. Download [`Touch-POS-1.1.0-windows.zip`](download/Touch-POS-1.1.0-windows.zip) (3 MB) and copy its `Touch POS` folder to a USB stick.
 2. On the till, double-click `Install-Touch-POS.bat`. It copies the program to `%USERPROFILE%\Touch POS`, adds a desktop icon, starts it with Windows and turns off sleep on mains power. An update never touches the `Data` folder.
 3. Open Touch POS, go to **Réglages** and print a test ticket. Tap the number of the line whose accents print correctly.
 4. Replace the example menu from the screen. The shop name, receipt footer and currency are set in `Data\settings.json`:
@@ -87,6 +87,7 @@ Go 1.24 or later is the only build dependency for the program; Python 3 regenera
 
 ```bash
 ./build.sh            # dist/Touch POS/ and dist/Touch-POS-<version>-windows.zip
+./build.sh --release  # also replaces the package in download/
 ```
 
 or just the program:
@@ -117,6 +118,7 @@ demo/           the browser demo: shim.js stands in for the companion; till.html
 tests/          end-to-end test
 tools/          build helpers: demo page, category pictures, icon, social preview
 docs/           screenshots
+download/       the Windows package linked from the website
 ```
 
 ## Licence

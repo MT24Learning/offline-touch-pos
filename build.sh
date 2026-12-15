@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Builds the Windows package in dist/Touch POS/ and its zip, then refreshes the browser demo.
+# With --release, the zip also replaces the one in download/, which the website links to.
 # Needs Go 1.24 or later (stdlib only, no downloads) and Python 3.  MT24–O.5.5
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -16,4 +17,8 @@ cp installer/Install-Touch-POS.bat installer/Read-Me-First.txt installer/touchpo
 
 python3 tools/build-demo.py
 (cd dist && zip -qr "Touch-POS-$VERSION-windows.zip" "Touch POS")
+if [ "${1:-}" = "--release" ]; then
+  mkdir -p download && rm -f download/Touch-POS-*-windows.zip
+  cp "dist/Touch-POS-$VERSION-windows.zip" download/
+fi
 echo "Built $OUT and dist/Touch-POS-$VERSION-windows.zip"
