@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="400" viewBox="0 0 520 400">
+  <!-- A test picture for the "new category" step: a bowl of salad. MT24–O.5.5 -->
+  <rect width="520" height="400" fill="#DCEBCF"/>
+  <ellipse cx="260" cy="320" rx="170" ry="22" fill="#2F5A1F" opacity=".15"/>
+  <circle cx="200" cy="200" r="48" fill="#5FA845"/><circle cx="262" cy="178" r="54" fill="#7BC25A"/><circle cx="320" cy="204" r="46" fill="#4E9638"/>
+  <circle cx="236" cy="176" r="16" fill="#E5533D"/><circle cx="300" cy="170" r="14" fill="#E5533D"/><circle cx="268" cy="214" r="12" fill="#F2C230"/>
+  <path d="M110 214h300c0 66-66 104-150 104s-150-38-150-104z" fill="#FFFFFF"/>
+  <path d="M130 236h260" stroke="#D9E8CF" stroke-width="6" stroke-linecap="round"/>
+</svg>

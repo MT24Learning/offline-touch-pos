@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Touch POS icon: a receipt on the espresso ground, with the mint pay bar. MT24–O.5.5 -->
+  <rect width="256" height="256" rx="48" fill="#231812"/>
+  <path d="M72 44h112v156l-14-10-14 10-14-10-14 10-14-10-14 10-14-10-14 10z" fill="#F4F1EC"/>
+  <rect x="92" y="74" width="72" height="12" rx="6" fill="#231812"/>
+  <rect x="92" y="102" width="50" height="10" rx="5" fill="#B9AFA6"/>
+  <rect x="92" y="124" width="62" height="10" rx="5" fill="#B9AFA6"/>
+  <rect x="92" y="150" width="72" height="20" rx="6" fill="#17704D"/>
+</svg>

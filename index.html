@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touch POS: an offline touchscreen till for small cafés</title>
+<meta name="description" content="An offline point of sale for small cafés: one page in Chrome for the touchscreen and a 6 MB companion program for receipt printing, daily PDF reports and backups. No internet, no database server. Free and open source.">
+<meta name="author" content="Mohammed Tahri">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E9EAE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17110D" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://mt24learning.github.io/offline-touch-pos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Touch POS">
+<meta property="og:title" content="The café till that stays up all day">
+<meta property="og:description" content="Offline touchscreen point of sale for small cafés, with raw ESC/POS receipt printing, daily PDF reports and local backups. Try the live demo.">
+<meta property="og:url" content="https://mt24learning.github.io/offline-touch-pos/">
+<meta property="og:image" content="https://mt24learning.github.io/offline-touch-pos/site/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="site/icon.png">
+<link rel="preload" href="app/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Theme before first paint: the visitor's saved choice, otherwise the system setting.
+  (function () {
+    var t = 'light';
+    try { t = localStorage.getItem('otp-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Touch POS",
+  "url": "https://mt24learning.github.io/offline-touch-pos/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0" },
+  "author": { "@type": "Person", "name": "Mohammed Tahri", "url": "https://www.linkedin.com/in/mohammed-tahri24" }
+}
+</script>
+<style>
+@font-face { font-family: 'Archivo'; src: url(app/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+
+:root {
+  --ground: #E9EAE6;      /* the till's own stone ground */
+  --surface: #F6F6F3;     /* panels */
+  --surface-2: #FFFFFF;
+  --ink: #231812;         /* espresso: text, bezel */
+  --ink-2: #5E554F;       /* secondary text */
+  --rule: #D3D4CE;
+  --mint: #17704D;        /* the pay button */
+  --mint-ink: #FFFFFF;
+  --mint-soft: #DDEFE6;
+  --paper: #FFFDF8;       /* thermal paper stays white in both themes */
+  --paper-ink: #2A2420;
+  --bezel: #231812;
+  --shadow: 0 30px 60px -30px rgba(35, 24, 18, .45);
+  --text: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --ground: #17110D;
+  --surface: #211913;
+  --surface-2: #2A2019;
+  --ink: #F1ECE6;
+  --ink-2: #B9AEA5;
+  --rule: #3A2E26;
+  --mint: #4CC08E;
+  --mint-ink: #0F1A14;
+  --mint-soft: #1D3A2D;
+  --bezel: #0B0806;
+  --shadow: 0 30px 60px -28px rgba(0, 0, 0, .8);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.6 var(--text); }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 30; background: var(--ink); color: var(--ground); padding: 10px 16px; border-radius: 8px; text-decoration: none; }
+.skip:focus { top: 12px; }
+[data-theme="dark"] .light-only, [data-theme="light"] .dark-only { display: none !important; }
+[data-theme="dark"] .bezel, [data-theme="dark"] .slot { box-shadow: 0 0 0 1px #3A2E26, var(--shadow); }
+h1, h2, h3 { font-stretch: 112%; letter-spacing: -0.01em; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--ground) 86%, transparent); backdrop-filter: saturate(1.3) blur(10px); -webkit-backdrop-filter: saturate(1.3) blur(10px); }
+.top .wrap { display: flex; align-items: center; gap: 28px; min-height: 64px; }
+.mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-stretch: 118%; font-size: 19px; text-decoration: none; margin-inline-end: auto; letter-spacing: .01em; }
+.mark img { width: 30px; height: 30px; border-radius: 7px; }
+.top nav { display: flex; gap: 24px; font-size: 15px; }
+.top nav a { text-decoration: none; color: var(--ink-2); }
+.top nav a:hover { color: var(--ink); text-decoration: underline; }
+.theme { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; }
+.theme svg { width: 19px; height: 19px; }
+
+/* hero */
+.hero { padding: 64px 0 40px; }
+.hero-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: end; margin-bottom: 40px; }
+.inuse { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; margin: 0 0 18px; color: var(--ink-2); }
+.inuse::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px color-mix(in srgb, var(--mint) 22%, transparent); }
+.hero h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: .95; font-weight: 800; font-stretch: 122%; letter-spacing: -0.025em; margin: 0; max-width: 13ch; }
+.lead { font-size: 19px; color: var(--ink-2); margin: 0 0 26px; max-width: 46ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 12px; font: 650 16px/1 var(--text); text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink); background: transparent; cursor: pointer; }
+.btn.pay { background: var(--mint); border-color: var(--mint); color: var(--mint-ink); }
+.btn.pay:hover { filter: brightness(1.08); }
+.btn:not(.pay):hover { background: var(--surface); }
+.btn.small { min-height: 42px; padding: 0 16px; font-size: 15px; border-radius: 10px; }
+
+/* the till and its printer */
+.counter { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 28px; align-items: start; }
+.device { margin: 0; }
+.bezel { background: var(--bezel); padding: 18px; border-radius: 26px; box-shadow: var(--shadow); }
+.bezel iframe { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 6px; background: #231812; }
+.stand { width: 28%; height: 26px; margin: 0 auto; background: linear-gradient(var(--bezel), color-mix(in srgb, var(--bezel) 80%, var(--ground))); clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); }
+.device figcaption { font-size: 15px; color: var(--ink-2); margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.device figcaption span { flex: 1 1 320px; }
+.printer { position: relative; }
+.slot { height: 30px; border-radius: 12px 12px 4px 4px; background: var(--bezel); position: relative; z-index: 2; box-shadow: var(--shadow); }
+.slot::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 7px; height: 4px; border-radius: 2px; background: #000; opacity: .7; }
+.printer h2 { font-size: 15px; font-weight: 600; font-stretch: 100%; color: var(--ink-2); margin: 0 0 10px; letter-spacing: 0; }
+.roll { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; margin: -4px 10px 0; max-height: 640px; overflow: hidden; padding-bottom: 10px; mask-image: linear-gradient(#000 85%, transparent); -webkit-mask-image: linear-gradient(#000 85%, transparent); }
+.paper { position: relative; flex: none; width: calc(48ch + 24px); background: var(--paper); color: var(--paper-ink); padding: 16px 12px 14px; font: 10.8px/1.45 var(--mono); white-space: pre; box-shadow: 0 10px 22px -14px rgba(35, 24, 18, .5); margin-bottom: 7px; }
+.paper::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 7px;
+  background: linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0 / 10px 7px repeat-x, linear-gradient(-135deg, var(--paper) 50%, transparent 50%) 0 0 / 10px 7px repeat-x; }
+.paper .c { text-align: center; } .paper .b { font-weight: 700; }
+.paper .w { font-size: 2em; line-height: 1.2; }
+.paper .h { transform: scaleY(2); transform-origin: top; margin-bottom: 1.4em; }
+.paper .tag { position: absolute; top: 8px; right: 10px; font: 600 11px/1 var(--text); color: #8A817B; white-space: normal; }
+.paper.printing { animation: feed 1.1s steps(18, end) both; }
+@keyframes feed { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -10px 0); } }
+.files { margin: 14px 14px 0; display: flex; flex-direction: column; gap: 8px; }
+.files a { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--rule); font-size: 14px; font-weight: 600; text-decoration: none; word-break: break-all; }
+.files a::before { content: 'PDF'; flex: none; font-size: 11px; font-weight: 800; padding: 4px 6px; border-radius: 5px; background: var(--ink); color: var(--ground); }
+.try { margin: 18px 14px 0; padding: 0; list-style: none; font-size: 15px; color: var(--ink-2); }
+.try li { padding: 8px 0; border-top: 1px solid var(--rule); }
+.try b { color: var(--ink); font-weight: 650; }
+.small-screen { display: none; font-size: 15px; color: var(--ink-2); }
+
+/* sections */
+.band { padding: 88px 0; border-top: 1px solid var(--rule); }
+.band h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-weight: 750; margin: 0 0 16px; max-width: 20ch; }
+.intro { color: var(--ink-2); font-size: 18.5px; max-width: 62ch; margin: 0 0 48px; }
+.holds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin: 0; }
+.holds div { padding: 22px 0 26px; border-top: 2px solid var(--ink); }
+.holds dt { font-weight: 700; font-size: 19px; font-stretch: 108%; margin-bottom: 8px; }
+.holds dd { margin: 0; color: var(--ink-2); font-size: 16px; }
+
+.uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.uses figure { margin: 0; }
+.uses img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--rule); box-shadow: 0 18px 36px -26px rgba(35, 24, 18, .5); }
+.uses figcaption { margin-top: 16px; }
+.uses h3 { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
+.uses p { margin: 0; color: var(--ink-2); font-size: 16px; }
+
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr) 150px minmax(0, 1fr); align-items: stretch; margin-bottom: 18px; }
+.node { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 20px 22px; }
+.node h3 { margin: 0 0 6px; font-size: 18px; font-weight: 750; }
+.node p { margin: 0; font-size: 15px; color: var(--ink-2); }
+.node code, .stores code, .reqs code { font-family: var(--mono); font-size: .88em; }
+.link { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 13.5px; color: var(--ink-2); padding: 0 10px; position: relative; }
+.link::before { content: ''; position: absolute; left: 6px; right: 6px; top: 50%; border-top: 2px dashed color-mix(in srgb, var(--ink) 40%, transparent); z-index: 0; }
+.link span { position: relative; z-index: 1; background: var(--ground); padding: 4px 8px; border-radius: 6px; }
+.stores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.stores div { border-left: 3px solid var(--mint); padding: 4px 0 4px 16px; font-size: 15.5px; color: var(--ink-2); }
+.stores b { display: block; color: var(--ink); font-size: 16px; }
+
+.install { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; padding: 20px 0; border-top: 1px solid var(--rule); }
+.steps li::before { content: counter(s); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: var(--mint-ink); font-weight: 800; }
+.steps h3 { margin: 0; font-size: 18.5px; font-weight: 700; }
+.steps p { margin: 0; color: var(--ink-2); font-size: 16px; }
+.reqs { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 26px 28px; }
+.reqs h3 { margin: 0 0 12px; font-size: 18px; }
+.reqs ul { margin: 0 0 22px; padding-left: 20px; color: var(--ink-2); font-size: 15.5px; }
+.reqs li { margin: 6px 0; }
+
+footer { border-top: 1px solid var(--rule); padding: 56px 0 64px; font-size: 15px; color: var(--ink-2); }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+footer h2 { font-size: 14px; font-weight: 650; color: var(--ink); margin: 0 0 10px; font-stretch: 100%; letter-spacing: 0; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li { margin: 6px 0; }
+footer p { margin: 0 0 8px; max-width: 52ch; }
+.sigmark { font-weight: 700; font-stretch: 112%; color: var(--ink); letter-spacing: .03em; }
+
+@media (max-width: 1080px) {
+  .counter { grid-template-columns: minmax(0, 1fr); }
+  .printer { max-width: 400px; }
+  .roll { max-height: 420px; }
+  .hero-text, .install { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .holds, .uses { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .link { min-height: 60px; }
+  .link::before { left: 50%; right: auto; top: 6px; bottom: 6px; border-top: 0; border-left: 2px dashed color-mix(in srgb, var(--ink) 40%, transparent); }
+}
+@media (max-width: 720px) {
+  .top nav { display: none; }
+  .hero { padding-top: 40px; }
+  .holds, .uses, .stores { grid-template-columns: minmax(0, 1fr); }
+  .bezel { padding: 10px; border-radius: 16px; }
+  .small-screen { display: block; }
+  .paper { font-size: 9.4px; }
+  .roll { margin-inline: 0; }
+  footer .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .paper.printing { animation: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="./" aria-label="Touch POS, home"><img src="site/icon.png" alt="" width="30" height="30">Touch POS</a>
+    <nav aria-label="Sections">
+      <a href="#demo">Live demo</a>
+      <a href="#reliable">Built to stay up</a>
+      <a href="#inside">How it works</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/MT24Learning/offline-touch-pos">Source code</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Switch to dark theme">
+      <svg class="light-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="dark-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-text">
+      <div>
+        <p class="inuse">In daily use at a café since December 2026</p>
+        <h1>The café till that stays up all day.</h1>
+      </div>
+      <div>
+        <p class="lead">An offline point of sale for small cafés. The touchscreen runs one page in Chrome, and a 6&nbsp;MB companion program prints the receipts, writes the daily PDF report and keeps the backups. No internet, no database server, no runtime to install.</p>
+        <div class="actions">
+          <a class="btn pay" href="https://github.com/MT24Learning/offline-touch-pos/releases/latest/download/Touch-POS-1.1.0-windows.zip">Download for Windows</a>
+          <a class="btn" href="https://github.com/MT24Learning/offline-touch-pos">Source code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap counter" id="demo">
+      <figure class="device">
+        <div class="bezel"><iframe id="till" src="demo/till.html" title="Touch POS live demo: the real till page, running in your browser"></iframe></div>
+        <div class="stand" aria-hidden="true"></div>
+        <figcaption>
+          <span>This is the real till page, running in your browser with a fictitious café. Sales stay in this browser, and each receipt appears on the right exactly as the printer would print it.</span>
+          <button class="btn small" id="reset" type="button">Reset the demo</button>
+          <a class="btn small" href="demo/till.html">Full screen</a>
+        </figcaption>
+        <p class="small-screen">The till is designed for a touchscreen of 1024 × 768 or larger. On a phone, open it in full screen and turn the phone sideways.</p>
+      </figure>
+      <aside class="printer" aria-labelledby="printer-title">
+        <h2 id="printer-title">Receipt printer</h2>
+        <div class="slot" aria-hidden="true"></div>
+        <div class="roll" id="roll" aria-live="polite"></div>
+        <div class="files" id="files"></div>
+        <ul class="try">
+          <li>Tap <b>Café noir</b> twice, then <b>Encaisser</b>.</li>
+          <li>Type <b>15</b> on the keypad for any amount not on the menu.</li>
+          <li>Open <b>Journal</b>, then <b>Clôturer la journée</b> for the PDF report.</li>
+          <li><b>Modifier le menu</b> changes prices and adds categories.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band" id="reliable">
+    <div class="wrap">
+      <h2>Built to stay up from opening to closing</h2>
+      <p class="intro">It was written to replace a heavier till that froze when it was left open for hours. Every part that could hang now has a deadline or a way back, and nothing depends on a network or a USB stick.</p>
+      <dl class="holds">
+        <div><dt>A watchdog on the window</dt><dd>The page checks in every 30 seconds. If it falls silent for three minutes, the companion reopens the window. Time spent in Windows sleep is never mistaken for a freeze.</dd></div>
+        <div><dt>Printing with a deadline</dt><dd>Receipts go to the printer as raw ESC/POS bytes from a separate thread, with a 10-second limit. A jammed or unplugged printer shows a message and a reprint button, and the sale is already saved.</dd></div>
+        <div><dt>Saves that cannot half happen</dt><dd>Each data file is written to a temporary file, flushed to disk and renamed over the old one. A save that fails is retried every 8 seconds while the till keeps working.</dd></div>
+        <div><dt>Nothing lost on a restart</dt><dd>The ticket being typed survives a reload or a power cut, and the day stays open until someone closes it. The program starts with Windows.</dd></div>
+        <div><dt>No sleep, no removable disk</dt><dd>The installer turns off Windows sleep on mains power. The program and its data live on the computer's own disk, so a USB stick is only ever used to carry a copy.</dd></div>
+        <div><dt>A backup at every closing</dt><dd>Closing the day writes a local backup and keeps the last 60. One tap in the settings copies everything to a USB stick.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="use">
+    <div class="wrap">
+      <h2>Simple for whoever is at the counter</h2>
+      <p class="intro">No login, no menus within menus. Large touch targets, one screen for selling, and the few other tasks one tap away. Everything is in French, as it is at the counter.</p>
+      <div class="uses">
+        <figure>
+          <img src="docs/screenshots/06-new-category.png" alt="Adding a new category: an on-screen keyboard for the name and a picture taken from a USB stick or the computer" width="1024" height="768" loading="lazy">
+          <figcaption><h3>Change the menu on the screen</h3><p>Change a price, add a category with its picture, add or delete a product. An on-screen keyboard means no file to edit and no physical keyboard to plug in.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="docs/screenshots/07-journal.png" alt="Journal of the day: every ticket with its time and items, the totals, sales by product, and a struck-through ticket that is no longer counted" width="1024" height="768" loading="lazy">
+          <figcaption><h3>The journal of the day</h3><p>Every ticket, the totals and the sales by product. A wrong ticket is struck out rather than erased: it stays visible and is no longer counted.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="docs/screenshots/08-closed.png" alt="The day is closed: the PDF report has been saved to a folder on the desktop" width="1024" height="768" loading="lazy">
+          <figcaption><h3>One tap to close the day</h3><p>A PDF report lands in a folder on the desktop, a summary is printed, and a backup is made. The next sale opens a new service number.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="inside">
+    <div class="wrap">
+      <h2>Two small parts, on one computer</h2>
+      <p class="intro">The page does everything a person sees. The companion does what a browser is not allowed to do: talk to the printer, write files and open folders. They speak over a port that only this computer can reach.</p>
+      <div class="flow">
+        <div class="node"><h3>The till page</h3><p>One HTML file in a Chrome app window, in kiosk mode. Plain JavaScript, a local font, and pdf-lib for the daily report.</p></div>
+        <div class="link"><span>HTTP on 127.0.0.1:8024</span></div>
+        <div class="node"><h3>The companion</h3><p><code>TouchPOS.exe</code>, 6&nbsp;MB, written in Go with the standard library only. Serves the page, keeps the files, watches the window.</p></div>
+        <div class="link"><span>RAW print job through the Windows spooler</span></div>
+        <div class="node"><h3>The receipt printer</h3><p>Any ESC/POS thermal printer installed in Windows. 80&nbsp;mm paper and 48 columns by default, with the right accent code page picked from a test ticket.</p></div>
+      </div>
+      <div class="stores">
+        <div><b>Data\</b>The menu, the settings and the open day as small JSON files, plus one archive per closed day.</div>
+        <div><b>Rapports Touch POS\</b>One PDF report per day, in a folder on the desktop that anyone can find.</div>
+        <div><b>Data\Backups\ and the USB stick</b>A copy at every closing, and one more whenever a stick is plugged in.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="install">
+    <div class="wrap install">
+      <div>
+        <h2>From a USB stick to a working till</h2>
+        <ol class="steps">
+          <li><h3>Copy the folder</h3><p>Download the Windows package and copy its “Touch POS” folder to a USB stick.</p></li>
+          <li><h3>Run the installer on the till</h3><p>Double-click <code>Install-Touch-POS.bat</code>. It copies the program to the user's own folder, adds a desktop icon, starts it with Windows and turns off sleep. An update never touches the sales or the menu.</p></li>
+          <li><h3>Print a test ticket</h3><p>In <i>Réglages</i>, print the test ticket and tap the number of the line whose accents come out right.</p></li>
+          <li><h3>Make the menu yours</h3><p>Replace the example menu from the screen. The shop name, the receipt footer and the currency are in <code>Data\settings.json</code>.</p></li>
+        </ol>
+      </div>
+      <div class="reqs">
+        <h3>What it needs</h3>
+        <ul>
+          <li>Windows 10 or 11</li>
+          <li>Google Chrome or Microsoft Edge</li>
+          <li>An ESC/POS receipt printer installed as a Windows printer</li>
+          <li>A touchscreen of 1024 × 768 or larger; the screen scales to fit</li>
+        </ul>
+        <div class="actions">
+          <a class="btn pay small" href="https://github.com/MT24Learning/offline-touch-pos/releases/latest/download/Touch-POS-1.1.0-windows.zip">Download for Windows</a>
+          <a class="btn small" href="https://github.com/MT24Learning/offline-touch-pos#build-from-source">Build from source</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>About</h2>
+      <p>Built by Mohammed Tahri for a café in Morocco, as part of MT24Learning, and published without the café's name, menu or figures.</p>
+      <p>Code under the MIT licence. The demo café, its menu and its prices are fictitious.</p>
+      <p class="sigmark">MT24–O.5.5</p>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="demo/till.html">Full-screen demo</a></li>
+        <li><a href="https://github.com/MT24Learning/offline-touch-pos">Source code</a></li>
+        <li><a href="https://github.com/MT24Learning/offline-touch-pos/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Author</h2>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/mohammed-tahri24">LinkedIn</a></li>
+        <li><a href="https://github.com/MT24Learning">MT24Learning on GitHub</a></li>
+        <li><a href="https://mt24learning.github.io/public-sector-automation/">Public Sector Automation</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<template id="sample">
+  <div class="paper"><span class="tag">Example</span><div class="c b w">Cafe du Coin</div><div class="c">Ticket no 1 - 16/12/2026 08:12</div><div>------------------------------------------------</div><div>2 x Cafe noir                              20 DH</div><div>1 x Croissant                               5 DH</div><div>------------------------------------------------</div><div class="b h">TOTAL                                      25 DH</div><div>&nbsp;</div><div class="c">Merci de votre visite</div></div>
+</template>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('theme');
+    function sync() { btn.setAttribute('aria-label', root.getAttribute('data-theme') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('otp-theme', next); } catch (e) {}
+      sync();
+    });
+    try {
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem('otp-theme')) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); sync(); }
+      });
+    } catch (e) {}
+    sync();
+  })();
+
+  // The printer beside the till: receipts arrive from the demo page as decoded ESC/POS lines.
+  (function () {
+    var roll = document.getElementById('roll'), files = document.getElementById('files'), till = document.getElementById('till');
+    function sample() { roll.innerHTML = document.getElementById('sample').innerHTML; }
+    function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+    function paper(lines) {
+      var el = document.createElement('div');
+      el.className = 'paper printing';
+      el.innerHTML = lines.map(function (l) {
+        var cls = [l.center ? 'c' : '', l.bold ? 'b' : '', l.w > 1 ? 'w' : '', l.w === 1 && l.h > 1 ? 'h' : ''].join(' ').trim();
+        return '<div' + (cls ? ' class="' + cls + '"' : '') + '>' + (esc(l.text) || '&nbsp;') + '</div>';
+      }).join('');
+      return el;
+    }
+    window.addEventListener('message', function (e) {
+      if (e.origin !== location.origin || !e.data || e.data.source !== 'touchpos-demo') return;
+      var m = e.data;
+      if (m.type === 'print') {
+        var sampleEl = roll.querySelector('.tag');
+        if (sampleEl) roll.innerHTML = '';
+        m.pieces.slice().reverse().forEach(function (lines) { roll.insertBefore(paper(lines), roll.firstChild); });
+        while (roll.children.length > 8) roll.removeChild(roll.lastChild);
+      }
+      if (m.type === 'file') {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([m.bytes], { type: 'application/pdf' }));
+        a.target = '_blank'; a.rel = 'noopener'; a.textContent = m.name;
+        files.insertBefore(a, files.firstChild);
+      }
+    });
+    document.getElementById('reset').addEventListener('click', function () {
+      try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('touchpos-') === 0) localStorage.removeItem(k); }); } catch (e) {}
+      files.innerHTML = ''; sample();
+      till.contentWindow.location.reload();
+    });
+    sample();
+  })();
+</script>
+</body>
+</html>

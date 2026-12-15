@@ -1,0 +1,7 @@
+# Build output: the Windows package is published as a release, not committed
+dist/
+# A till's own data never belongs in the repository
+Data/
+ChromeProfile/
+*.log
+__pycache__/

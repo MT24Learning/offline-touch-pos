@@ -1,0 +1,445 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "id": "c-cafes",
+   "name": "Cafés",
+   "image": "cafes.webp",
+   "items": [
+    {
+     "id": "p001",
+     "name": "Espresso",
+     "price": 10,
+     "mode": "fixed"
+    },
+    {
+     "id": "p002",
+     "name": "Café noir",
+     "price": 10,
+     "mode": "fixed"
+    },
+    {
+     "id": "p003",
+     "name": "Café au lait",
+     "price": 12,
+     "mode": "fixed"
+    },
+    {
+     "id": "p004",
+     "name": "Café crème",
+     "price": 13,
+     "mode": "fixed"
+    },
+    {
+     "id": "p005",
+     "name": "Cappuccino",
+     "price": 15,
+     "mode": "fixed"
+    },
+    {
+     "id": "p006",
+     "name": "Café latte",
+     "price": 16,
+     "mode": "fixed"
+    },
+    {
+     "id": "p007",
+     "name": "Café glacé",
+     "price": 18,
+     "mode": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "c-thes",
+   "name": "Thés et infusions",
+   "image": "thes.webp",
+   "items": [
+    {
+     "id": "p008",
+     "name": "Thé à la menthe",
+     "price": 10,
+     "mode": "fixed"
+    },
+    {
+     "id": "p009",
+     "name": "Thé noir",
+     "price": 10,
+     "mode": "fixed"
+    },
+    {
+     "id": "p010",
+     "name": "Thé au lait",
+     "price": 12,
+     "mode": "fixed"
+    },
+    {
+     "id": "p011",
+     "name": "Infusion verveine",
+     "price": 10,
+     "mode": "fixed"
+    },
+    {
+     "id": "p012",
+     "name": "Infusion camomille",
+     "price": 10,
+     "mode": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "c-chocolats",
+   "name": "Chocolats et laits",
+   "image": "chocolats.webp",
+   "items": [
+    {
+     "id": "p013",
+     "name": "Chocolat chaud",
+     "price": 15,
+     "mode": "fixed"
+    },
+    {
+     "id": "p014",
+     "name": "Lait chaud",
+     "price": 8,
+     "mode": "fixed"
+    },
+    {
+     "id": "p015",
+     "name": "Lait à la cannelle",
+     "price": 10,
+     "mode": "fixed"
+    },
+    {
+     "id": "p016",
+     "name": "Lait aromatisé",
+     "price": 12,
+     "mode": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "c-jus",
+   "name": "Jus frais",
+   "image": "jus.webp",
+   "items": [
+    {
+     "id": "p017",
+     "name": "Jus d'orange",
+     "price": 15,
+     "mode": "fixed"
+    },
+    {
+     "id": "p018",
+     "name": "Jus de citron",
+     "price": 15,
+     "mode": "fixed"
+    },
+    {
+     "id": "p019",
+     "name": "Jus de fraise",
+     "price": 18,
+     "mode": "fixed"
+    },
+    {
+     "id": "p020",
+     "name": "Jus d'avocat",
+     "price": 20,
+     "mode": "fixed"
+    },
+    {
+     "id": "p021",
+     "name": "Jus panaché",
+     "price": 20,
+     "mode": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "c-fraiches",
+   "name": "Boissons fraîches",
+   "image": "fraiches.webp",
+   "items": [
+    {
+     "id": "p022",
+     "name": "Eau minérale 50 cl",
+     "price": 6,
+     "mode": "fixed"
+    },
+    {
+     "id": "p023",
+     "name": "Eau gazeuse",
+     "price": 8,
+     "mode": "fixed"
+    },
+    {
+     "id": "p024",
+     "name": "Soda",
+     "price": 10,
+     "mode": "fixed"
+    },
+    {
+     "id": "p025",
+     "name": "Limonade maison",
+     "price": 12,
+     "mode": "fixed"
+    },
+    {
+     "id": "p026",
+     "name": "Thé glacé",
+     "price": 14,
+     "mode": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "c-viennoiseries",
+   "name": "Viennoiseries",
+   "image": "viennoiseries.webp",
+   "items": [
+    {
+     "id": "p027",
+     "name": "Croissant",
+     "price": 5,
+     "mode": "fixed"
+    },
+    {
+     "id": "p028",
+     "name": "Pain au chocolat",
+     "price": 6,
+     "mode": "fixed"
+    },
+    {
+     "id": "p029",
+     "name": "Brioche",
+     "price": 6,
+     "mode": "fixed"
+    },
+    {
+     "id": "p030",
+     "name": "Pain aux raisins",
+     "price": 7,
+     "mode": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "c-petitdej",
+   "name": "Petit-déjeuner",
+   "image": "petitdej.webp",
+   "items": [
+    {
+     "id": "p031",
+     "name": "Formule express",
+     "price": 22,
+     "mode": "fixed"
+    },
+    {
+     "id": "p032",
+     "name": "Petit-déjeuner complet",
+     "price": 30,
+     "mode": "fixed"
+    },
+    {
+     "id": "p033",
+     "name": "Omelette nature",
+     "price": 18,
+     "mode": "fixed"
+    },
+    {
+     "id": "p034",
+     "name": "Omelette fromage",
+     "price": 22,
+     "mode": "fixed"
+    },
+    {
+     "id": "p035",
+     "name": "Œufs au plat",
+     "price": 18,
+     "mode": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "c-crepes",
+   "name": "Crêpes et gaufres",
+   "image": "crepes.webp",
+   "items": [
+    {
+     "id": "p036",
+     "name": "Crêpe au sucre",
+     "price": 12,
+     "mode": "fixed"
+    },
+    {
+     "id": "p037",
+     "name": "Crêpe au chocolat",
+     "price": 15,
+     "mode": "fixed"
+    },
+    {
+     "id": "p038",
+     "name": "Crêpe miel et amandes",
+     "price": 18,
+     "mode": "fixed"
+    },
+    {
+     "id": "p039",
+     "name": "Gaufre nature",
+     "price": 12,
+     "mode": "fixed"
+    },
+    {
+     "id": "p040",
+     "name": "Gaufre chocolat",
+     "price": 15,
+     "mode": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "c-patisseries",
+   "name": "Pâtisseries",
+   "image": "patisseries.webp",
+   "items": [
+    {
+     "id": "p041",
+     "name": "Part de gâteau",
+     "mode": "choice",
+     "choices": [
+      12,
+      15,
+      18,
+      20
+     ],
+     "price": 12
+    },
+    {
+     "id": "p042",
+     "name": "Tarte aux pommes",
+     "price": 15,
+     "mode": "fixed"
+    },
+    {
+     "id": "p043",
+     "name": "Brownie",
+     "price": 12,
+     "mode": "fixed"
+    },
+    {
+     "id": "p044",
+     "name": "Cookie",
+     "price": 8,
+     "mode": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "c-sandwichs",
+   "name": "Sandwichs",
+   "image": "sandwichs.webp",
+   "items": [
+    {
+     "id": "p045",
+     "name": "Sandwich thon",
+     "price": 20,
+     "mode": "fixed"
+    },
+    {
+     "id": "p046",
+     "name": "Sandwich poulet",
+     "price": 25,
+     "mode": "fixed"
+    },
+    {
+     "id": "p047",
+     "name": "Panini fromage",
+     "price": 22,
+     "mode": "fixed"
+    },
+    {
+     "id": "p048",
+     "name": "Club sandwich",
+     "price": 30,
+     "mode": "fixed"
+    },
+    {
+     "id": "p049",
+     "name": "Croque-monsieur",
+     "price": 20,
+     "mode": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "c-glaces",
+   "name": "Glaces",
+   "image": "glaces.webp",
+   "items": [
+    {
+     "id": "p050",
+     "name": "Coupe 2 boules",
+     "price": 15,
+     "mode": "fixed"
+    },
+    {
+     "id": "p051",
+     "name": "Coupe 3 boules",
+     "price": 20,
+     "mode": "fixed"
+    },
+    {
+     "id": "p052",
+     "name": "Milkshake vanille",
+     "price": 20,
+     "mode": "fixed"
+    },
+    {
+     "id": "p053",
+     "name": "Milkshake fraise",
+     "price": 20,
+     "mode": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "c-extras",
+   "name": "Suppléments",
+   "image": "extras.webp",
+   "items": [
+    {
+     "id": "p054",
+     "name": "Supplément",
+     "mode": "free",
+     "price": 0
+    },
+    {
+     "id": "p055",
+     "name": "Chantilly",
+     "price": 3,
+     "mode": "fixed"
+    },
+    {
+     "id": "p056",
+     "name": "Boule de glace",
+     "price": 5,
+     "mode": "fixed"
+    },
+    {
+     "id": "p057",
+     "name": "Sirop",
+     "price": 3,
+     "mode": "fixed"
+    }
+   ]
+  }
+ ],
+ "quick": [
+  "p002",
+  "p003",
+  "p008",
+  "p005",
+  "p017",
+  "p022"
+ ]
+}

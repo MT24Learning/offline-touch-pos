@@ -1,0 +1,43 @@
+Touch POS - caisse tactile hors ligne
+Version 1.1.0 - MT24-O.5.5
+
+INSTALLER SUR LE PC DE LA CAISSE
+1. Copier ce dossier "Touch POS" sur une cle USB.
+2. Sur le PC de la caisse, ouvrir la cle et double-cliquer sur
+   Install-Touch-POS.bat
+3. Ouvrir Touch POS avec l'icone du bureau.
+4. Reglages > Imprimer un ticket de test.
+   Sur le ticket, lire les 4 lignes d'accents et toucher, dans
+   Reglages, le numero de la ligne qui s'imprime correctement.
+
+La cle USB peut ensuite etre retiree : le programme et toutes les
+donnees restent sur le PC, dans le dossier "Touch POS" de
+l'utilisateur.
+
+VOTRE MENU ET LE NOM DU COMMERCE
+Le menu de depart est un exemple. Dans l'application, touchez
+"Modifier le menu" pour changer les prix, ajouter ou supprimer
+des categories et des produits.
+Le nom imprime en haut des tickets, le message de bas de ticket
+et la monnaie sont dans Data\settings.json (shopName, footer,
+currency). Modifier ce fichier avec le Bloc-notes, application
+fermee.
+
+ESSAYER SUR UN AUTRE PC (sans installer)
+Double-cliquer sur TouchPOS.exe dans ce dossier. Il faut Google
+Chrome (ou Microsoft Edge). Les ventes d'essai restent dans le
+dossier Data cree a cote : le supprimer avant de copier ce
+dossier sur la cle USB.
+
+DOSSIERS
+app\        l'ecran de la caisse
+Seed\       le menu et les photos de depart (copies une seule fois)
+Data\       cree au premier lancement : menu, ventes, sauvegardes.
+            Jamais ecrase par une mise a jour.
+
+RAPPORTS PDF
+Un rapport par journee, dans le dossier "Rapports Touch POS" du
+bureau.
+
+FERMER
+Bouton "Quitter" en haut a droite.

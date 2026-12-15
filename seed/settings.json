@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "shopName": "Café du Coin",
+ "footer": "Merci de votre visite",
+ "currency": "DH",
+ "printer": "",
+ "codepage": "ascii",
+ "printCustomer": true,
+ "printOwner": true,
+ "columns": 48,
+ "nextService": 1
+}

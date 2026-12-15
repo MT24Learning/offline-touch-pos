@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Social preview card, rendered to site/og-image.png by tools/make-og.py. MT24–O.5.5 -->
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'Archivo'; src: url(../app/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
+body { margin: 0; }
+.card { width: 1200px; height: 630px; background: #E9EAE6; position: relative; overflow: hidden; font-family: Archivo, sans-serif; color: #231812; }
+.txt { position: absolute; left: 64px; top: 60px; width: 470px; }
+.pill { display: flex; align-items: center; gap: 10px; font-size: 20px; color: #5E554F; margin-bottom: 26px; }
+.pill::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: #17704D; box-shadow: 0 0 0 5px rgba(23,112,77,.2); }
+h1 { margin: 0; font-size: 66px; line-height: .95; font-weight: 800; font-stretch: 122%; letter-spacing: -0.025em; }
+.sub { margin-top: 28px; font-size: 23px; line-height: 1.4; color: #5E554F; }
+.brand { position: absolute; left: 64px; bottom: 44px; display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 800; font-stretch: 118%; }
+.brand img { width: 44px; height: 44px; border-radius: 10px; }
+.brand span { font-weight: 500; font-stretch: 100%; font-size: 19px; color: #5E554F; margin-left: 8px; }
+.bezel { position: absolute; left: 590px; top: 92px; width: 620px; background: #231812; padding: 14px; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(35,24,18,.6); }
+.bezel img { display: block; width: 100%; border-radius: 5px; }
+.paper { position: absolute; left: 905px; top: 330px; width: auto; background: #FFFDF8; padding: 14px 14px 16px; font: 11px/1.45 ui-monospace, 'DejaVu Sans Mono', monospace; white-space: pre; color: #2A2420; box-shadow: 0 18px 30px -16px rgba(35,24,18,.6); transform: rotate(-3deg); }
+.paper .c { text-align: center; } .paper .w { font-size: 20px; font-weight: 700; }
+</style>
+<div class="card">
+  <div class="txt">
+    <div class="pill">In daily use at a café</div>
+    <h1>The café till that stays up all day.</h1>
+    <div class="sub">Offline touchscreen point of sale. Receipt printing, daily PDF reports, backups. Free and open source.</div>
+  </div>
+  <div class="brand"><img src="../site/icon.png" alt="">Touch POS<span>MT24–O.5.5</span></div>
+  <div class="bezel"><img src="../docs/screenshots/01-sale.png" alt=""></div>
+  <div class="paper"><div class="c w">Cafe du Coin</div><div class="c">Ticket no 12 - 08:12</div><div>--------------------------------</div><div>2 x Cafe noir              20 DH</div><div>1 x Croissant               5 DH</div><div>--------------------------------</div><div><b>TOTAL                      25 DH</b></div></div>
+</div>
